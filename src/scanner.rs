@@ -66,7 +66,11 @@ fn walk_dir(
     {
         if let Ok(meta) = fs::symlink_metadata(dir) {
             let mode = meta.permissions().mode();
-            findings.extend(rules::check_unix_mode(&dir.display().to_string(), mode, true));
+            findings.extend(rules::check_unix_mode(
+                &dir.display().to_string(),
+                mode,
+                true,
+            ));
         }
     }
 

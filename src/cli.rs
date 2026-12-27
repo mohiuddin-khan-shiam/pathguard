@@ -114,10 +114,8 @@ fn run_target_cmd(
                 match val.parse::<f64>() {
                     Ok(n) if n.is_finite() && n > 0.0 => cfg.max_compression_ratio = n,
                     _ => {
-                        let _ = writeln!(
-                            stderr,
-                            "invalid positive number for --max-ratio: '{val}'"
-                        );
+                        let _ =
+                            writeln!(stderr, "invalid positive number for --max-ratio: '{val}'");
                         return 3;
                     }
                 }

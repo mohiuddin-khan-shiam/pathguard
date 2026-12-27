@@ -88,8 +88,16 @@ pub fn render_json(report: &ScanReport) -> String {
     let _ = writeln!(out, "  \"summary\": {{");
     let _ = writeln!(out, "    \"files_scanned\": {},", report.files_scanned);
     let _ = writeln!(out, "    \"dirs_scanned\": {},", report.dirs_scanned);
-    let _ = writeln!(out, "    \"archives_scanned\": {},", report.archives_scanned);
-    let _ = writeln!(out, "    \"symlinks_scanned\": {},", report.symlinks_scanned);
+    let _ = writeln!(
+        out,
+        "    \"archives_scanned\": {},",
+        report.archives_scanned
+    );
+    let _ = writeln!(
+        out,
+        "    \"symlinks_scanned\": {},",
+        report.symlinks_scanned
+    );
     let _ = writeln!(out, "    \"total_findings\": {},", report.findings.len());
     let _ = writeln!(
         out,
@@ -234,8 +242,16 @@ pub fn render_sarif(report: &ScanReport) -> String {
         out.push('\n');
         for (idx, f) in report.findings.iter().enumerate() {
             out.push_str("        {\n");
-            let _ = writeln!(out, "          \"ruleId\": \"{}\",", json_escape(&f.rule_id));
-            let _ = writeln!(out, "          \"level\": \"{}\",", f.severity.sarif_level());
+            let _ = writeln!(
+                out,
+                "          \"ruleId\": \"{}\",",
+                json_escape(&f.rule_id)
+            );
+            let _ = writeln!(
+                out,
+                "          \"level\": \"{}\",",
+                f.severity.sarif_level()
+            );
             let _ = writeln!(
                 out,
                 "          \"message\": {{ \"text\": \"{}\" }},",
