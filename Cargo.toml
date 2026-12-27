@@ -1,0 +1,17 @@
+[package]
+name = "pathguard"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+authors = ["S. M. Mohiuddin Khan Shiam"]
+description = "Memory-safe, zero-dependency filesystem security, symlink-escape, permission, and Zip/Tar-Slip auditor."
+license = "MIT"
+readme = "README.md"
+keywords = ["security", "zip-slip", "tar-slip", "symlink", "audit"]
+categories = ["command-line-utilities", "development-tools"]
+
+[dependencies]
+
+[[bin]]
+name = "pathguard"
+path = "src/main.rs"

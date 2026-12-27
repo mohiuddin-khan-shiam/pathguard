@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a defect in pathguard
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Describe the issue and expected behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps
+      description: Provide command, flags, and minimal synthetic sample (never include real secrets).
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "OS, rustc version, pathguard version"
+    validations:
+      required: true

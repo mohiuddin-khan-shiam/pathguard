@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest an improvement to pathguard
+title: "[feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the rule, parser improvement, or output enhancement.
+    validations:
+      required: true
+  - type: textarea
+    id: zero_dep
+    attributes:
+      label: Zero-dependency fit
+      description: Can this stay pure Rust std without adding external crates?
+    validations:
+      required: false
