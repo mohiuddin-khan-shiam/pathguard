@@ -256,12 +256,9 @@ fn find_eocd(data: &[u8]) -> Option<usize> {
         return None;
     }
     let min_pos = data.len().saturating_sub(MAX_EOCD_SEARCH);
-    for i in (min_pos..=data.len() - 22).rev() {
-        if read_u32_le(data, i) == Some(SIG_EOCD) {
-            return Some(i);
-        }
-    }
-    None
+    (min_pos..=data.len() - 22)
+        .rev()
+        .find(|&i| read_u32_le(data, i) == Some(SIG_EOCD))
 }
 
 fn read_u16_le(data: &[u8], offset: usize) -> Option<u16> {
